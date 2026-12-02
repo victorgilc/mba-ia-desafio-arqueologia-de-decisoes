@@ -54,7 +54,7 @@ Os elementos estruturais adotados foram:
   - `2fb26b9` (2020-02-13) — criação do job `app/Jobs/EnviarLembreteAgendamento.php` e configuração de `config/queue.php`.
   - `d79772d` (2020-02-17) — substituição de `lembretes:enviar` por `lembretes:enfileirar` em `app/Console/Commands/EnfileirarLembretes.php` e `app/Console/Kernel.php`.
   - `6252025` (2020-02-19) — tabela `failed_jobs` (`database/migrations/2019_08_19_000000_create_failed_jobs_table.php`).
-  - `8142e75` (2020-02-27) — trava por agendamento via `Cache::add` em `EnfileirarLembretes.php`.
+  - `8142e75` (2020-02-27) — trava por agendamento via `Cache::add` em `app/Console/Commands/EnfileirarLembretes.php`.
 - **Arquivos no repositório:**
   - `app/Console/Commands/EnfileirarLembretes.php`
   - `app/Jobs/EnviarLembreteAgendamento.php`

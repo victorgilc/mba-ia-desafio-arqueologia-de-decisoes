@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Data:** 2022-05-04
 - **Decisores:** Rafael Lima (CTO), Helena Duarte (CEO), sob orientação de Paula Mendes (DPO externa)
-- **Relações:** Nenhuma relação de saída formal (esta ADR é pré-requisito referenciado por `depends on` na [ADR-013](ADR-013-multi-tenancy-schema-unico-com-tenant-id.md)).
+- **Relações:** Nenhuma relação de saída declarada.
 
 ## Contexto
 
@@ -49,7 +49,7 @@ Implementar **criptografia em nível de campo na camada da aplicação** para da
 
 - **Commits:**
   - `1be1d22` (2022-05-10) — casts `encrypted` em `Paciente.cpf` e `Agendamento.notas_clinicas`, e alteração da coluna `cpf` para `text`.
-  - `98ff77d` (2022-05-12) — criação de `app/Criptografia/HashCpf.php`, coluna `cpf_hash`, `config('app.cpf_hash_key')` e busca por CPF em `PacienteController.php`.
+  - `98ff77d` (2022-05-12) — criação de `app/Criptografia/HashCpf.php`, coluna `cpf_hash`, `config('app.cpf_hash_key')` e busca por CPF em `app/Http/Controllers/PacienteController.php`.
   - `1896d92` (2022-05-17) — criação do comando `pacientes:criptografar` (`app/Console/Commands/CriptografarDadosPacientes.php`).
   - `0b019de` (2022-05-24) — testes automatizados de criptografia e busca por CPF (`tests/Feature/CriptografiaTest.php`, `tests/Unit/HashCpfTest.php`).
 - **Arquivos no repositório:**

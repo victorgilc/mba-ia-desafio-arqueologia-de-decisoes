@@ -18,7 +18,7 @@ Em 2021-08-09, Thiago Fonseca colocou no ar uma segunda instância da aplicaçã
 1. **Armazenamento de objetos no Amazon S3 (bucket privado) com download via URL pré-assinada temporária (`temporaryUrl`)**
    - Elimina dependência de disco local das instâncias web, aproveita a conta AWS já em uso e mantém arquivos privados com acesso temporário autenticado pela aplicação.
 2. **Outras alternativas de armazenamento compartilhado (ex.: AWS EFS / NFS compartilhado, armazenamento em banco de dados ou proxy de streaming pelo Laravel)**
-   - **Needs Input:** as fontes não registram avaliação nem discussão de alternativas ao S3 em 2021-08-10, tampouco a justificativa específica para a validade de **10 minutos** (`VALIDADE_MINUTOS = 10`) das URLs temporárias definida em `ArmazenamentoAnexos.php`.
+   - **Needs Input:** as fontes não registram avaliação nem discussão de alternativas ao S3 em 2021-08-10, tampouco a justificativa específica para a validade de **10 minutos** (`VALIDADE_MINUTOS = 10`) das URLs temporárias definida em `app/Anexos/ArmazenamentoAnexos.php`.
 
 ## Decisão
 
@@ -49,7 +49,7 @@ Mover o armazenamento de anexos de agendamentos do disco local para um **bucket 
 - **Commits:**
   - `33e9bfb` (2019-06-07) — implementação original de anexos em disco local (`storage/app/anexos`).
   - `72295a3` (2021-08-10) — configuração do disco `s3`, pacote Flysystem S3 e serviço S3 local no `docker-compose.yml`.
-  - `1eec607` (2021-08-11) — criação de `app/Anexos/ArmazenamentoAnexos.php` e alteração de `AnexoController.php` para URLs temporárias.
+  - `1eec607` (2021-08-11) — criação de `app/Anexos/ArmazenamentoAnexos.php` e alteração de `app/Http/Controllers/AnexoController.php` para URLs temporárias.
   - `220dd2e` (2021-08-12) — criação do comando `anexos:migrar-para-s3` (`app/Console/Commands/MigrarAnexosParaS3.php`, removido em `d7a7363`).
   - `6ac7756` (2021-08-24) — envio explícito do `ContentType` no upload ao S3.
 - **Arquivos no repositório:**

@@ -49,7 +49,7 @@ Posteriormente, em `8e6ba6a` (2020-07-08), a mesma interface permitiu adicionar 
 ## Evidências
 
 - **Commits:**
-  - `850b301` (2020-03-10) — criação da interface `app/Lembretes/CanalLembrete.php`, `EmailCanal.php` e injeção no `EnviarLembreteAgendamento`.
+  - `850b301` (2020-03-10) — criação da interface `app/Lembretes/CanalLembrete.php`, `app/Lembretes/Canais/EmailCanal.php` e injeção no `EnviarLembreteAgendamento`.
   - `8aad430` (2020-03-12) — implementação de `app/Lembretes/Canais/SmsTwilio.php` e criação de `config/lembretes.php`.
   - `ecca671` (2020-03-16) — configuração das variáveis de ambiente de lembretes/Twilio.
   - `8e6ba6a` (2020-07-08) — implementação de `app/Lembretes/Canais/LogCanal.php`.

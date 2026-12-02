@@ -44,7 +44,7 @@ A decisão baseou-se no custo operacional desproporcional em relação ao ganho 
 - **Commits:**
   - `a08461f` (2023-05-16) — PoC com Laravel Scout no model `Paciente`, `composer.json` e `config/scout.php`.
   - `0494bd3` (2023-05-16) — inclusão do serviço Meilisearch no `docker-compose.yml` e `.env.example`.
-  - `8629f57` (2023-05-18) — uso do Scout na busca de pacientes em `PacienteController.php`.
+  - `8629f57` (2023-05-18) — uso do Scout na busca de pacientes em `app/Http/Controllers/PacienteController.php`.
   - `a9de541` (2023-06-06) — revert de `8629f57` (busca de pacientes volta ao PostgreSQL).
   - `307e564` (2023-06-06) — revert de `0494bd3` (remoção do Meilisearch do compose).
   - `c99efbb` (2023-06-06) — revert de `a08461f` (remoção do Laravel Scout e `config/scout.php`).

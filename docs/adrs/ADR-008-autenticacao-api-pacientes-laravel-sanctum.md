@@ -41,7 +41,7 @@ Evolução do vínculo com multi-tenancy:
 ### Negativas
 
 - Toda requisição autenticada na API realiza consulta ao banco PostgreSQL para validar o token opaco (não é stateless).
-- Na configuração atual (`config/sanctum.php`), `expiration` está definido como `null` (tokens sem expiração automática global, embora a coluna `expires_at` exista na tabela desde `40d1dc9` / `2023_07_11_140500_add_expires_at_to_personal_access_tokens_table.php`) e não há endpoint exposto de logout/revogação pelo próprio paciente na `v1`.
+- Na configuração atual (`config/sanctum.php`), `expiration` está definido como `null` (tokens sem expiração automática global, embora a coluna `expires_at` exista na tabela desde `40d1dc9` / `database/migrations/2023_07_11_140500_add_expires_at_to_personal_access_tokens_table.php`) e não há endpoint exposto de logout/revogação pelo próprio paciente na `v1`.
 
 ## Evidências
 

@@ -46,7 +46,7 @@ Os consumidores são registrados explicitamente em `App\Providers\EventServicePr
 - **Commits:**
   - `8aad4ed` (2022-10-04) — criação de `app/Events/AgendamentoStatusAlterado.php`, adição de `Agendamento::alterarStatus()` e uso nos controllers web e API.
   - `9c5c3ab` (2022-10-06) — criação de `app/Listeners/RegistrarMudancaDeStatus.php` e registro em `app/Providers/EventServiceProvider.php`.
-  - `3f24942` (2023-11-14) — criação de `app/Listeners/AvisarListaEspera.php` e registro no mesmo evento em `EventServiceProvider.php`.
+  - `3f24942` (2023-11-14) — criação de `app/Listeners/AvisarListaEspera.php` e registro no mesmo evento em `app/Providers/EventServiceProvider.php`.
 - **Arquivos no repositório:**
   - `app/Events/AgendamentoStatusAlterado.php`
   - `app/Listeners/RegistrarMudancaDeStatus.php`

@@ -45,7 +45,7 @@ Esta decisão foi substituída no aspecto de execução assíncrona em fevereiro
 ## Evidências
 
 - **Commits:**
-  - `2187466` (2019-06-04) — implementação de `EnviarLembretes`, `LembreteConsulta`, view `lembrete.blade.php` e coluna `lembrete_enviado_em`.
+  - `2187466` (2019-06-04) — implementação de `EnviarLembretes`, `LembreteConsulta`, view `resources/views/emails/lembrete.blade.php` e coluna `lembrete_enviado_em`.
   - `4115d91` (2019-07-05) — filtro para não enviar lembrete a agendamentos cancelados.
   - `d79772d` (2020-02-17) — substituição de `EnviarLembretes` por `EnfileirarLembretes`.
   - `5b4aca3` (2023-12-05) — remoção definitiva de `app/Lembretes/Canais/EmailCanal.php`.
