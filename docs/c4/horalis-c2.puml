@@ -1,0 +1,51 @@
+@startuml Horalis_C2_Containers
+!include <C4/C4_Container>
+
+LAYOUT_WITH_LEGEND()
+
+title Horalis — Diagrama C4 Nível 2 (Contêineres - Estado Atual)
+
+Person(equipe, "Equipe da Clínica", "Recepção, administradores e profissionais de saúde.")
+Person(paciente, "Paciente", "Cliente da clínica.")
+
+System_Ext(app_mobile, "App do Paciente", "Aplicativo mobile externo.")
+System_Ext(whatsapp, "Meta WhatsApp Cloud API", "Canal principal de lembretes.")
+System_Ext(twilio, "Twilio SMS API", "Canal de fallback por SMS.")
+System_Ext(sentry, "Sentry", "Monitoramento de exceções em produção.")
+
+System_Boundary(horalis, "Horalis") {
+    Container(nginx, "Nginx", "Nginx 1.27.5", "Proxy reverso HTTP com gzip, entrega de estáticos e encaminhamento FastCGI.")
+    Container(app, "Aplicação Web", "PHP 8.2-FPM / Laravel 10", "Serve o painel web Blade, a API REST /api/v1, o health check (/health) e as regras de negócio.")
+    Container(worker, "Worker de Filas", "PHP 8.2 CLI / Laravel Queue", "Processa jobs das filas notificacoes e default (tries=3, timeout=60s).")
+    Container(scheduler, "Scheduler", "PHP 8.2 CLI / Laravel Schedule", "Executa schedule:work e dispara lembretes:enfileirar a cada 10 minutos.")
+    ContainerDb(postgres, "Banco de Dados", "PostgreSQL 16 (AWS RDS)", "Schema único public multi-tenant (tenant_id), tokens Sanctum e failed_jobs.")
+    ContainerDb(redis, "Redis", "Redis 7 (AWS ElastiCache)", "Armazena filas de jobs, sessões web e cache/locks de deduplicação.")
+    ContainerDb(s3, "Armazenamento de Objetos", "Amazon S3 (s3mock em dev)", "Bucket privado para exames e anexos clínicos.")
+}
+
+Rel(equipe, nginx, "Acessa o painel web de agendamento", "HTTPS")
+Rel(equipe, s3, "Baixa anexos via redirect com URL pré-assinada (10 min)", "HTTPS")
+Rel(paciente, app_mobile, "Gerencia seus agendamentos", "Interface Mobile")
+Rel(app_mobile, nginx, "Consome endpoints /api/v1 com Bearer token", "HTTPS / JSON")
+
+Rel(nginx, app, "Encaminha requisições dinâmicas", "FastCGI / TCP 9000")
+
+Rel(app, postgres, "Lê e grava entidades multi-tenant e valida tokens Sanctum", "SQL / TCP (PDO pgsql)")
+Rel(app, redis, "Lê e grava sessões web e cache", "RESP / TCP (Predis)")
+Rel(app, s3, "Envia anexos e gera URLs pré-assinadas", "HTTPS / AWS S3 API")
+Rel(app, sentry, "Reporta exceções não tratadas", "HTTPS / JSON")
+
+Rel(scheduler, postgres, "Consulta tenants e agendamentos das próximas 24h", "SQL / TCP (PDO pgsql)")
+Rel(scheduler, redis, "Aplica lock Cache::add e enfileira jobs em notificacoes", "RESP / TCP (Predis)")
+Rel(scheduler, sentry, "Reporta exceções não tratadas", "HTTPS / JSON")
+
+Rel(worker, redis, "Consome jobs da fila notificacoes", "RESP / TCP (Predis)")
+Rel(worker, postgres, "Carrega dados do agendamento, grava lembrete_enviado_em e failed_jobs", "SQL / TCP (PDO pgsql)")
+Rel(worker, whatsapp, "Envia lembretes por template aprovado (opt-in)", "HTTPS / JSON (Graph API)")
+Rel(worker, twilio, "Envia lembretes por SMS em fallback ou sem opt-in", "HTTPS / Form-URL-Encoded")
+Rel(worker, sentry, "Reporta exceções não tratadas", "HTTPS / JSON")
+
+Rel(whatsapp, paciente, "Entrega lembrete de consulta", "WhatsApp")
+Rel(twilio, paciente, "Entrega lembrete de consulta", "SMS")
+
+@enduml
