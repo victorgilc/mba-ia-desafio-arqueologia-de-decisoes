@@ -4,7 +4,7 @@
 - **Data:** 2019-04-02
 - **Decisores:** Rafael Lima (CTO), Juliana Prado (desenvolvedora), Helena Duarte (CEO)
 - **Relações:**
-  - `relates to`: [ADR-009: Migração de infraestrutura da VPS única para serviços gerenciados na AWS](ADR-009-migracao-infraestrutura-vps-para-aws.md)
+  - `relates to`: [ADR-009: Migração de infraestrutura da VPS única para serviços gerenciados na AWS com contêineres](ADR-009-migracao-infraestrutura-vps-para-aws.md)
 
 ## Contexto
 

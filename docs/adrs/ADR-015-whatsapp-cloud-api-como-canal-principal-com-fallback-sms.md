@@ -1,4 +1,4 @@
-# ADR-016: WhatsApp via Meta Cloud API direta como canal principal com fallback para SMS
+# ADR-015: WhatsApp via Meta Cloud API direta como canal principal com fallback para SMS
 
 - **Status:** Accepted
 - **Data:** 2023-09-12

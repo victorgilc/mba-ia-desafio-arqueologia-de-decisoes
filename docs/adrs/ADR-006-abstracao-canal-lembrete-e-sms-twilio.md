@@ -6,7 +6,7 @@
 - **Relações:**
   - `depends on`: [ADR-005: Processamento assíncrono de lembretes com filas no Redis e worker dedicado](ADR-005-fila-assincrona-redis-e-worker-dedicado.md)
   - `relates to`: [ADR-003: Envio síncrono de lembretes por e-mail via comando agendado no cron](ADR-003-lembretes-sincronos-por-email-via-cron.md)
-  - `amended by`: [ADR-016: WhatsApp via Meta Cloud API direta como canal principal com fallback para SMS](ADR-016-whatsapp-cloud-api-como-canal-principal-com-fallback-sms.md)
+  - `amended by`: [ADR-015: WhatsApp via Meta Cloud API direta como canal principal com fallback para SMS](ADR-015-whatsapp-cloud-api-como-canal-principal-com-fallback-sms.md)
 
 ## Contexto
 
@@ -30,7 +30,7 @@ Naquele momento, a integração oficial com WhatsApp era considerada muito buroc
 
 Introduzir a abstração **`App\Lembretes\CanalLembrete`** desacoplando o job `EnviarLembreteAgendamento` do meio de envio, transformar o envio por e-mail em uma implementação dessa interface (`EmailCanal`) e adotar **SMS via Twilio (`App\Lembretes\Canais\SmsTwilio`)** como novo canal de entrega de lembretes, inicialmente com configuração global por variável de ambiente (`.env` / `config/lembretes.php`), sem configuração individual por clínica.
 
-Posteriormente, em `8e6ba6a` (2020-07-08), a mesma interface permitiu adicionar `LogCanal` para desenvolvimento local e testes sem disparar mensagens reais. Em setembro de 2023, esta decisão foi emendada pela [ADR-016](ADR-016-whatsapp-cloud-api-como-canal-principal-com-fallback-sms.md), que evoluiu a interface `CanalLembrete`, promoveu o WhatsApp Cloud API a canal principal e manteve o `SmsTwilio` como fallback.
+Posteriormente, em `8e6ba6a` (2020-07-08), a mesma interface permitiu adicionar `LogCanal` para desenvolvimento local e testes sem disparar mensagens reais. Em setembro de 2023, esta decisão foi emendada pela [ADR-015](ADR-015-whatsapp-cloud-api-como-canal-principal-com-fallback-sms.md), que evoluiu a interface `CanalLembrete`, promoveu o WhatsApp Cloud API a canal principal e manteve o `SmsTwilio` como fallback.
 
 ## Consequências
 

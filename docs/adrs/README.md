@@ -13,7 +13,7 @@ Onde as fontes não informam o motivo ou as alternativas avaliadas, a lacuna est
 | 003 | [Envio síncrono de lembretes por e-mail via comando agendado no cron](ADR-003-lembretes-sincronos-por-email-via-cron.md) | `Superseded` | 2019-06-04 | `superseded by` ADR-005; `relates to` ADR-006 |
 | 004 | [Monitoramento de erros em produção com Sentry](ADR-004-monitoramento-de-erros-com-sentry.md) | `Accepted` | 2019-09-10 | `Needs Input` (motivação e alternativas) |
 | 005 | [Processamento assíncrono de lembretes com filas no Redis e worker dedicado](ADR-005-fila-assincrona-redis-e-worker-dedicado.md) | `Accepted` | 2020-02-12 | `supersedes` ADR-003 |
-| 006 | [Abstração de canais de lembrete (`CanalLembrete`) e envio por SMS via Twilio](ADR-006-abstracao-canal-lembrete-e-sms-twilio.md) | `Accepted` | 2020-03-10 | `depends on` ADR-005; `relates to` ADR-003; `amended by` ADR-016 |
+| 006 | [Abstração de canais de lembrete (`CanalLembrete`) e envio por SMS via Twilio](ADR-006-abstracao-canal-lembrete-e-sms-twilio.md) | `Accepted` | 2020-03-10 | `depends on` ADR-005; `relates to` ADR-003; `amended by` ADR-015 |
 | 007 | [API REST no monólito com versionamento na URL (`/api/v1`) para o app do paciente](ADR-007-api-rest-versionada-na-url-no-monolito.md) | `Accepted` | 2021-02-17 | `depends on` ADR-001; `Needs Input` (descarte de GraphQL/microsserviço) |
 | 008 | [Autenticação da API do paciente com Laravel Sanctum e tokens opacos](ADR-008-autenticacao-api-pacientes-laravel-sanctum.md) | `Accepted` | 2021-02-17 | `depends on` ADR-007; `relates to` ADR-013 |
 | 009 | [Migração de infraestrutura da VPS única para serviços gerenciados na AWS com contêineres](ADR-009-migracao-infraestrutura-vps-para-aws.md) | `Accepted` | 2021-06-07 | `relates to` ADR-001; `Needs Input` (motivação e alternativas de nuvem) |
@@ -22,8 +22,7 @@ Onde as fontes não informam o motivo ou as alternativas avaliadas, a lacuna est
 | 012 | [Criptografia em nível de campo para CPF e notas clínicas com busca via HMAC-SHA256](ADR-012-criptografia-em-nivel-de-campo-cpf-e-notas-clinicas.md) | `Accepted` | 2022-05-04 | Pré-requisito formal da ADR-013 |
 | 013 | [Unificação do multi-tenancy para schema único com coluna `tenant_id` e escopo global](ADR-013-multi-tenancy-schema-unico-com-tenant-id.md) | `Accepted` | 2022-05-20 | `supersedes` ADR-002; `depends on` ADR-012; `relates to` ADR-008; divergência registrada |
 | 014 | [Desacoplamento de mudanças de status de agendamento via evento de domínio e listeners](ADR-014-eventos-de-dominio-mudanca-status-agendamento.md) | `Accepted` | 2022-10-04 | `Needs Input` (motivação e alternativas) |
-| 015 | [Busca de pacientes com Laravel Scout e Meilisearch](ADR-015-busca-de-pacientes-com-scout-e-meilisearch.md) | `Rejected` | 2023-06-06 | PoC de 2 semanas revertida |
-| 016 | [WhatsApp via Meta Cloud API direta como canal principal com fallback para SMS](ADR-016-whatsapp-cloud-api-como-canal-principal-com-fallback-sms.md) | `Accepted` | 2023-09-12 | `amends` ADR-006; `depends on` ADR-005 |
+| 015 | [WhatsApp via Meta Cloud API direta como canal principal com fallback para SMS](ADR-015-whatsapp-cloud-api-como-canal-principal-com-fallback-sms.md) | `Accepted` | 2023-09-12 | `amends` ADR-006; `depends on` ADR-005 |
 
 ## Grafo de relações entre ADRs
 
@@ -33,7 +32,6 @@ O diagrama abaixo representa exatamente todas as relações declaradas nos metad
 flowchart TD
     classDef accepted fill:#e6f4ea,stroke:#1e7e34,color:#111
     classDef superseded fill:#f1f3f4,stroke:#5f6368,stroke-dasharray: 5 5,color:#444
-    classDef rejected fill:#fce8e6,stroke:#c5221f,color:#111
 
     ADR001["ADR-001: Monólito Laravel + Blade"]:::accepted
     ADR002["ADR-002: Multi-tenancy schema por clínica"]:::superseded
@@ -49,8 +47,7 @@ flowchart TD
     ADR012["ADR-012: Criptografia CPF/notas + HMAC"]:::accepted
     ADR013["ADR-013: Schema único com tenant_id"]:::accepted
     ADR014["ADR-014: Evento AgendamentoStatusAlterado"]:::accepted
-    ADR015["ADR-015: Busca com Scout + Meilisearch"]:::rejected
-    ADR016["ADR-016: WhatsApp Cloud API + fallback SMS"]:::accepted
+    ADR015["ADR-015: WhatsApp Cloud API + fallback SMS"]:::accepted
 
     ADR005 -->|"supersedes"| ADR003
     ADR006 -->|"depends on"| ADR005
@@ -65,8 +62,8 @@ flowchart TD
     ADR013 -->|"supersedes"| ADR002
     ADR013 -->|"depends on"| ADR012
     ADR013 -.->|"relates to"| ADR008
-    ADR016 -->|"amends"| ADR006
-    ADR016 -->|"depends on"| ADR005
+    ADR015 -->|"amends"| ADR006
+    ADR015 -->|"depends on"| ADR005
 ```
 
 ## Candidatos avaliados que não pediam ADR (Regra dos 3 Es)
@@ -81,5 +78,6 @@ Para decidir o que entra como ADR, aplicou-se a **regra dos 3 Es**: uma decisão
 | **Upgrades rotineiros de versão (Laravel 6/8/9/10, PHP 7.4–8.2, Postgres 13/15/16, Redis 7, Sentry 4)** | `5f57d55`, `2069974`, `9cae2ef`, `40d1dc9`, `ea99585`, `3962b4f`, `c83bd4a`, `4e03756`; `contexto/slack/arquitetura.md` (2023-07-05, 2024-02-07) | **Não Estrutural:** manutenção preventiva de ciclo de vida de dependências que preserva a mesma stack e os mesmos contratos externos (como resumido por Rafael em 2023-07-05: *"nada, só dependência"*). |
 | **Convenções de processo do time (prefixo de branch `feat/`/`fix/` e política de não fazer deploy na sexta)** | `contexto/slack/arquitetura.md` (2020-02-14, 2020-11-27, 2021-07-14, 2021-08-13) | **Não Estrutural:** normas de fluxo de trabalho e governança de equipe (engineering practices), fora do escopo estrutural de arquitetura de software. |
 | **Extração do serviço interno `App\Agenda\Disponibilidade`** | `e3b2252`, `a09664a`, `8cd4f7d` | **Não Estrutural / Não Estável:** refatoração interna (DRY) para eliminar duplicação de cálculo de horários livres entre controllers Blade e API dentro do mesmo monólito, sem alterar contratos externos, banco ou topologia, e facilmente reversível. |
+| **Experimento (PoC) de busca de pacientes com Laravel Scout e Meilisearch** | `a08461f`, `0494bd3`, `8629f57`, `a9de541`, `307e564`, `c99efbb`; `contexto/slack/geral.md` (2023-05-09, 2023-05-18, 2023-05-24, 2023-06-06 e 2023-06-07) | **Não Estável:** aprovado explicitamente como teste temporário de duas semanas (*"ok, mas é teste. duas semanas e a gente decide"*) e integralmente revertido em junho de 2023 (três reverts e desligamento do contêiner) porque o custo operacional não compensou para o volume (~30 mil pacientes na maior clínica), sem consolidar decisão duradoura nem deixar qualquer vestígio no código ou na arquitetura atual. |
 | **Funcionalidades incrementais de domínio (link de teleconsulta, campo convênio, status `faltou`/`realizado`, CRUD lista de espera, reagendamento via `reagendar_de`, relatório CLI de faltas)** | `e28ebbc`, `fc66a73`, `bc6e413`, `7af58ab`, `09c6423`, `da7e7f6` | **Não Estrutural:** evoluções funcionais de produto implementadas diretamente sobre o modelo relacional, painel e API já estabelecidos, sem alterar decisões arquiteturais de base. |
 | **Ajustes pontuais de ambiente de desenvolvimento e configuração (gzip no nginx, entrypoint com migrate/seed, `adobe/s3mock`, banco `horalis_test`, tags fixas no Compose)** | `239b90b`, `eff7ee9`, `23ac85a`, `5bedfc9`, `989d7cc`; `contexto/slack/arquitetura.md` (2025-03-11) | **Não Estrutural / Não Estável:** melhorias de ergonomia de desenvolvimento (DX) e ajustes localizados de configuração/infraestrutura de baixo custo de reversão. |
